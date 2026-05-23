@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3: My learning plan review</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a6eb5;
+    --primary-light: #e8f2fc;
+    --secondary: #e8720c;
+    --green: #2a9d5c;
+    --green-light: #e6f7ef;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --yellow: #f4b400;
+    --yellow-light: #fef9e7;
+    --grey: #4a5568;
+    --grey-light: #f7f8fa;
+    --border: #d1dae6;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #eef3f9;
+    color: #2d3748;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .page-header {
+    background: var(--primary);
+    color: white;
+    padding: 26px 32px 0;
+    text-align: center;
+  }
+  .page-header .label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  .page-header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .page-header p {
+    margin-top: 8px;
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 20px;
+  }
+
+  /* TABS */
+  .tabs-bar {
+    background: var(--primary);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 20px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    position: relative;
+    bottom: -2px;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.25); color: white; }
+  .tab-btn.active {
+    background: #eef3f9;
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: white;
+    padding: 12px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .progress-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 10px;
+    background: #dce8f5;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #2196f3);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .progress-pct {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--primary);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ACTIVITY CARD */
+  .activity-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .activity-header {
+    padding: 16px 24px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-badge {
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .activity-badge.vocab { background: #7b2fbe; }
+  .activity-badge.tf    { background: #0e7c4a; }
+  .activity-badge.drop  { background: #c05621; }
+  .activity-badge.fill  { background: #1a6eb5; }
+  .activity-badge.ak    { background: #2d3748; }
+
+  .activity-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: #1a202c;
+  }
+  .activity-body { padding: 22px 24px 24px; }
+  .instruction {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* ===== ACTIVITY 1: VOCABULARY ===== */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 520px) { .vocab-grid { grid-template-columns: 1fr; } }
+  .vocab-item {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--grey-light);
+  }
+  .item-num {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    color: #a0aec0;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .vocab-item .sentence {
+    font-size: 14px;
+    color: #2d3748;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  .vocab-options { display: flex; flex-direction: column; gap: 6px; }
+  .vocab-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .vocab-option input[type="radio"] { display: none; }
+  .vocab-option .radio-box {
+    width: 18px; height: 18px;
+    border: 2px solid #b0bec5;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: white;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .vocab-option input:checked ~ .radio-box {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .vocab-option input:checked ~ .radio-box::after {
+    content: '';
+    position: absolute;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .vocab-option .opt-label { font-size: 13px; color: #4a5568; }
+  .vocab-item.correct  { border-color: var(--green); background: var(--green-light); }
+  .vocab-item.incorrect { border-color: var(--red);   background: var(--red-light); }
+
+  /* ===== ACTIVITY 2: TRUE/FALSE ===== */
+  .tf-list { display: flex; flex-direction: column; gap: 12px; }
+  .tf-item {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--grey-light);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tf-left { flex: 1; min-width: 200px; }
+  .tf-item .scenario {
+    font-size: 14px;
+    color: #2d3748;
+    line-height: 1.6;
+  }
+  .tf-buttons { display: flex; gap: 8px; padding-top: 2px; }
+  .tf-btn {
+    padding: 6px 18px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    background: white;
+    color: #4a5568;
+    transition: all 0.18s;
+  }
+  .tf-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tf-btn.selected-true  { background: var(--green); border-color: var(--green); color: white; }
+  .tf-btn.selected-false { background: var(--red);   border-color: var(--red);   color: white; }
+  .tf-item.correct   { border-color: var(--green); background: var(--green-light); }
+  .tf-item.incorrect { border-color: var(--red);   background: var(--red-light); }
+  .tf-feedback {
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 600;
+    display: none;
+  }
+  .tf-item.correct   .tf-feedback { display: block; color: var(--green); }
+  .tf-item.incorrect .tf-feedback { display: block; color: var(--red); }
+
+  /* ===== ACTIVITY 3: DROPDOWN ===== */
+  .dd-sentences { display: flex; flex-direction: column; gap: 14px; }
+  .dd-row {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    background: var(--grey-light);
+    font-size: 14px;
+    line-height: 2.0;
+    color: #2d3748;
+  }
+  .dd-row.correct   { border-color: var(--green); background: var(--green-light); }
+  .dd-row.incorrect { border-color: var(--red);   background: var(--red-light); }
+  .dd-select {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    border: 2px solid var(--secondary);
+    border-radius: 6px;
+    padding: 2px 6px;
+    background: #fff8f3;
+    color: #c05621;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: auto;
+  }
+  .dd-select:focus   { border-color: var(--primary); color: var(--primary); }
+  .dd-select.correct   { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .dd-select.incorrect { border-color: var(--red);   background: var(--red-light);   color: var(--red); }
+
+  /* ===== ACTIVITY 4: FILL IN THE BLANK ===== */
+  .fill-list { display: flex; flex-direction: column; gap: 14px; }
+  .fill-row {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    background: var(--grey-light);
+    font-size: 14px;
+    line-height: 2.0;
+    color: #2d3748;
+  }
+  .fill-row.correct   { border-color: var(--green); background: var(--green-light); }
+  .fill-row.incorrect { border-color: var(--red);   background: var(--red-light); }
+  .fill-input {
+    border: none;
+    border-bottom: 2.5px solid var(--primary);
+    outline: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 700;
+    background: transparent;
+    width: 120px;
+    padding: 0 4px 2px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .fill-input.correct   { border-color: var(--green); color: var(--green); }
+  .fill-input.incorrect { border-color: var(--red);   color: var(--red); }
+  .word-bank {
+    margin-top: 20px;
+    background: var(--yellow-light);
+    border: 2px dashed var(--yellow);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .word-bank .wb-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    color: #7a6000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .word-bank .words { display: flex; flex-wrap: wrap; gap: 8px; }
+  .word-pill {
+    background: white;
+    border: 2px solid var(--yellow);
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5a4700;
+  }
+
+  /* CHECK BUTTONS */
+  .check-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+  }
+  .btn-check {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 99px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 10px rgba(26,110,181,0.3);
+  }
+  .btn-check:hover  { background: #1558a0; transform: translateY(-1px); }
+  .btn-check:active { transform: translateY(0); }
+
+  /* SCORE CHIP */
+  .score-chip {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+  .score-chip.show { display: inline-flex; }
+  .score-chip.all-correct { background: var(--green-light); color: var(--green); }
+  .score-chip.some-wrong  { background: var(--yellow-light); color: #7a6000; }
+
+  /* ANSWER KEY */
+  .ak-section { margin-bottom: 22px; }
+  .ak-section-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .ak-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .ak-list li {
+    font-size: 13px;
+    color: #4a5568;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .ak-list li strong {
+    color: var(--green);
+    min-width: 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+  }
+
+  /* COMPLETION BANNER */
+  .completion-banner {
+    display: none;
+    background: linear-gradient(135deg, var(--green), #1f7a45);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(42,157,92,0.3);
+  }
+  .completion-banner.show { display: block; }
+  .completion-banner .emoji { font-size: 40px; margin-bottom: 10px; }
+  .completion-banner h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .completion-banner p { font-size: 15px; opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="page-header">
+  <div class="label">EAL Level 2 &bull; Lesson 3</div>
+  <h1>My learning plan review</h1>
+  <p>Practise key words and ideas from Lesson 3. Choose your answers and check your work.</p>
+</header>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Choose the word</button>
+  <button class="tab-btn" onclick="switchTab('tab2', this)">2. True or false</button>
+  <button class="tab-btn" onclick="switchTab('tab3', this)">3. Drop-down</button>
+  <button class="tab-btn" onclick="switchTab('tab4', this)">4. Fill in the blank</button>
+  <button class="tab-btn" onclick="switchTab('tab5', this)">Answer key</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <span class="progress-label">Your progress</span>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressBar"></div>
+  </div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- ===== TAB 1: VOCABULARY ===== -->
+  <div class="tab-panel active" id="tab1">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-badge vocab">Vocabulary</span>
+        <span class="activity-title">Activity 1: Choose the correct word</span>
+      </div>
+      <div class="activity-body">
+        <div class="instruction">Read each sentence. Choose the best word to complete it.</div>
+        <div class="vocab-grid" id="vocabGrid">
+
+          <div class="vocab-item" data-correct="b">
+            <div class="item-num">Question 1</div>
+            <div class="sentence">Hana could not attend class because of an unexpected ___.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v1" value="a"><span class="radio-box"></span><span class="opt-label">goal</span></label>
+              <label class="vocab-option"><input type="radio" name="v1" value="b"><span class="radio-box"></span><span class="opt-label">barrier</span></label>
+              <label class="vocab-option"><input type="radio" name="v1" value="c"><span class="radio-box"></span><span class="opt-label">outcome</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="a">
+            <div class="item-num">Question 2</div>
+            <div class="sentence">Farah checks her learning plan ___ to see how she is going.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v2" value="a"><span class="radio-box"></span><span class="opt-label">regularly</span></label>
+              <label class="vocab-option"><input type="radio" name="v2" value="b"><span class="radio-box"></span><span class="opt-label">randomly</span></label>
+              <label class="vocab-option"><input type="radio" name="v2" value="c"><span class="radio-box"></span><span class="opt-label">quickly</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="c">
+            <div class="item-num">Question 3</div>
+            <div class="sentence">The ___ of a learning plan is the final result you want to achieve.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v3" value="a"><span class="radio-box"></span><span class="opt-label">barrier</span></label>
+              <label class="vocab-option"><input type="radio" name="v3" value="b"><span class="radio-box"></span><span class="opt-label">review</span></label>
+              <label class="vocab-option"><input type="radio" name="v3" value="c"><span class="radio-box"></span><span class="opt-label">outcome</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="b">
+            <div class="item-num">Question 4</div>
+            <div class="sentence">You can ask your support person for ___ on how to improve your plan.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v4" value="a"><span class="radio-box"></span><span class="opt-label">progress</span></label>
+              <label class="vocab-option"><input type="radio" name="v4" value="b"><span class="radio-box"></span><span class="opt-label">feedback</span></label>
+              <label class="vocab-option"><input type="radio" name="v4" value="c"><span class="radio-box"></span><span class="opt-label">steps</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="a">
+            <div class="item-num">Question 5</div>
+            <div class="sentence">Hana decided to change the ___ in her plan because her child was sick.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v5" value="a"><span class="radio-box"></span><span class="opt-label">dates</span></label>
+              <label class="vocab-option"><input type="radio" name="v5" value="b"><span class="radio-box"></span><span class="opt-label">goals</span></label>
+              <label class="vocab-option"><input type="radio" name="v5" value="c"><span class="radio-box"></span><span class="opt-label">skills</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="c">
+            <div class="item-num">Question 6</div>
+            <div class="sentence">Farah talked to the TAFE librarian because her ___ was very slow.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v6" value="a"><span class="radio-box"></span><span class="opt-label">language</span></label>
+              <label class="vocab-option"><input type="radio" name="v6" value="b"><span class="radio-box"></span><span class="opt-label">feedback</span></label>
+              <label class="vocab-option"><input type="radio" name="v6" value="c"><span class="radio-box"></span><span class="opt-label">progress</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="a">
+            <div class="item-num">Question 7</div>
+            <div class="sentence">Farah wants to go to university. This is her long-term ___.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v7" value="a"><span class="radio-box"></span><span class="opt-label">goal</span></label>
+              <label class="vocab-option"><input type="radio" name="v7" value="b"><span class="radio-box"></span><span class="opt-label">step</span></label>
+              <label class="vocab-option"><input type="radio" name="v7" value="c"><span class="radio-box"></span><span class="opt-label">review</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="b">
+            <div class="item-num">Question 8</div>
+            <div class="sentence">The librarian told Farah she could ___ in a free online computer course.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v8" value="a"><span class="radio-box"></span><span class="opt-label">complete</span></label>
+              <label class="vocab-option"><input type="radio" name="v8" value="b"><span class="radio-box"></span><span class="opt-label">enrol</span></label>
+              <label class="vocab-option"><input type="radio" name="v8" value="c"><span class="radio-box"></span><span class="opt-label">attend</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="c">
+            <div class="item-num">Question 9</div>
+            <div class="sentence">When you ___ your learning plan, you look at what you have done and decide what to change.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v9" value="a"><span class="radio-box"></span><span class="opt-label">start</span></label>
+              <label class="vocab-option"><input type="radio" name="v9" value="b"><span class="radio-box"></span><span class="opt-label">delete</span></label>
+              <label class="vocab-option"><input type="radio" name="v9" value="c"><span class="radio-box"></span><span class="opt-label">review</span></label>
+            </div>
+          </div>
+
+          <div class="vocab-item" data-correct="a">
+            <div class="item-num">Question 10</div>
+            <div class="sentence">Farah practises typing on the keyboard as one of the ___ in her plan.</div>
+            <div class="vocab-options">
+              <label class="vocab-option"><input type="radio" name="v10" value="a"><span class="radio-box"></span><span class="opt-label">steps</span></label>
+              <label class="vocab-option"><input type="radio" name="v10" value="b"><span class="radio-box"></span><span class="opt-label">dates</span></label>
+              <label class="vocab-option"><input type="radio" name="v10" value="c"><span class="radio-box"></span><span class="opt-label">outcomes</span></label>
+            </div>
+          </div>
+
+        </div>
+        <div class="check-row">
+          <button class="btn-check" onclick="checkVocab()">Check answers</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <div class="score-chip" id="vocabScore"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2: TRUE OR FALSE ===== -->
+  <div class="tab-panel" id="tab2">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-badge tf">True or false</span>
+        <span class="activity-title">Activity 2: True or false?</span>
+      </div>
+      <div class="activity-body">
+        <div class="instruction">Read each sentence. Choose <strong>True</strong> or <strong>False</strong>.</div>
+        <div class="tf-list" id="tfList">
+
+          <div class="tf-item" data-correct="true">
+            <div class="tf-left">
+              <div class="item-num">Question 1</div>
+              <div class="scenario">Hana's child got sick, so she could not go to her conversation class. She changed the finish date of her steps to Term 2.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="false">
+            <div class="tf-left">
+              <div class="item-num">Question 2</div>
+              <div class="scenario">Farah's long-term goal is to improve her typing speed.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="true">
+            <div class="tf-left">
+              <div class="item-num">Question 3</div>
+              <div class="scenario">Getting feedback means asking someone for their response and advice about your plan.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="false">
+            <div class="tf-left">
+              <div class="item-num">Question 4</div>
+              <div class="scenario">You should only check your learning plan one time at the end of the year.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="true">
+            <div class="tf-left">
+              <div class="item-num">Question 5</div>
+              <div class="scenario">Farah added a new step to her plan after the TAFE librarian told her about a free online computer course.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="false">
+            <div class="tf-left">
+              <div class="item-num">Question 6</div>
+              <div class="scenario">Hana planned to finish all her steps by the end of Term 2.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="true">
+            <div class="tf-left">
+              <div class="item-num">Question 7</div>
+              <div class="scenario">If your progress is too slow, you can add more steps to your learning plan.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="false">
+            <div class="tf-left">
+              <div class="item-num">Question 8</div>
+              <div class="scenario">Farah already knew how to use a computer before she started her learning plan.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="true">
+            <div class="tf-left">
+              <div class="item-num">Question 9</div>
+              <div class="scenario">Your support person can give you advice about changing dates and adding new steps.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+          <div class="tf-item" data-correct="false">
+            <div class="tf-left">
+              <div class="item-num">Question 10</div>
+              <div class="scenario">Once you write your learning plan, you cannot change it.</div>
+              <div class="tf-feedback"></div>
+            </div>
+            <div class="tf-buttons">
+              <button class="tf-btn" onclick="selectTF(this,'true')">True</button>
+              <button class="tf-btn" onclick="selectTF(this,'false')">False</button>
+            </div>
+          </div>
+
+        </div>
+        <div class="check-row">
+          <button class="btn-check" onclick="checkTF()">Check answers</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <div class="score-chip" id="tfScore"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3: DROPDOWN ===== -->
+  <div class="tab-panel" id="tab3">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-badge drop">Drop-down</span>
+        <span class="activity-title">Activity 3: Choose the correct word</span>
+      </div>
+      <div class="activity-body">
+        <div class="instruction">Read each sentence. Choose the correct word from the drop-down menu.</div>
+        <div class="dd-sentences" id="ddSentences">
+
+          <div class="dd-row" data-dd="dd1">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 1</span>
+            It is important to check your learning plan
+            <select class="dd-select" id="dd1" data-correct="regularly">
+              <option value="">-- choose --</option>
+              <option value="once">once</option>
+              <option value="regularly">regularly</option>
+              <option value="never">never</option>
+            </select>
+            to make sure you are working towards your goals.
+          </div>
+
+          <div class="dd-row" data-dd="dd2">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 2</span>
+            Sometimes your progress stops because of an unexpected
+            <select class="dd-select" id="dd2" data-correct="barrier">
+              <option value="">-- choose --</option>
+              <option value="outcome">outcome</option>
+              <option value="barrier">barrier</option>
+              <option value="review">review</option>
+            </select>
+            like getting sick.
+          </div>
+
+          <div class="dd-row" data-dd="dd3">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 3</span>
+            If your progress is too slow, you might need to add more
+            <select class="dd-select" id="dd3" data-correct="steps">
+              <option value="">-- choose --</option>
+              <option value="goals">goals</option>
+              <option value="dates">dates</option>
+              <option value="steps">steps</option>
+            </select>
+            to your learning plan.
+          </div>
+
+          <div class="dd-row" data-dd="dd4">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 4</span>
+            Hana had to change the finish
+            <select class="dd-select" id="dd4" data-correct="dates">
+              <option value="">-- choose --</option>
+              <option value="dates">dates</option>
+              <option value="steps">steps</option>
+              <option value="goals">goals</option>
+            </select>
+            in her plan because her child was sick.
+          </div>
+
+          <div class="dd-row" data-dd="dd5">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 5</span>
+            Farah talked to the librarian because she needed
+            <select class="dd-select" id="dd5" data-correct="feedback">
+              <option value="">-- choose --</option>
+              <option value="feedback">feedback</option>
+              <option value="outcome">outcome</option>
+              <option value="review">review</option>
+            </select>
+            about her slow progress.
+          </div>
+
+          <div class="dd-row" data-dd="dd6">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 6</span>
+            Farah's long-term
+            <select class="dd-select" id="dd6" data-correct="goal">
+              <option value="">-- choose --</option>
+              <option value="step">step</option>
+              <option value="goal">goal</option>
+              <option value="barrier">barrier</option>
+            </select>
+            is to go to university.
+          </div>
+
+          <div class="dd-row" data-dd="dd7">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 7</span>
+            The librarian told Farah she could enrol in a free online
+            <select class="dd-select" id="dd7" data-correct="course">
+              <option value="">-- choose --</option>
+              <option value="class">class</option>
+              <option value="course">course</option>
+              <option value="lesson">lesson</option>
+            </select>
+            on how to use a computer.
+          </div>
+
+          <div class="dd-row" data-dd="dd8">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 8</span>
+            The final result of your learning plan is called the
+            <select class="dd-select" id="dd8" data-correct="outcome">
+              <option value="">-- choose --</option>
+              <option value="feedback">feedback</option>
+              <option value="outcome">outcome</option>
+              <option value="progress">progress</option>
+            </select>.
+          </div>
+
+          <div class="dd-row" data-dd="dd9">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 9</span>
+            You can make
+            <select class="dd-select" id="dd9" data-correct="changes">
+              <option value="">-- choose --</option>
+              <option value="notes">notes</option>
+              <option value="changes">changes</option>
+              <option value="plans">plans</option>
+            </select>
+            to your learning plan when something goes wrong.
+          </div>
+
+          <div class="dd-row" data-dd="dd10">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 10</span>
+            When you look back at your learning plan and check your work, you are doing a
+            <select class="dd-select" id="dd10" data-correct="review">
+              <option value="">-- choose --</option>
+              <option value="review">review</option>
+              <option value="barrier">barrier</option>
+              <option value="step">step</option>
+            </select>.
+          </div>
+
+        </div>
+        <div class="check-row">
+          <button class="btn-check" onclick="checkDropdown()">Check answers</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <div class="score-chip" id="ddScore"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 4: FILL IN THE BLANK ===== -->
+  <div class="tab-panel" id="tab4">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-badge fill">Fill in the blank</span>
+        <span class="activity-title">Activity 4: Fill in the correct word</span>
+      </div>
+      <div class="activity-body">
+        <div class="instruction">Use a word from the word bank to complete each sentence. You can use each word only once.</div>
+        <div class="fill-list" id="fillList">
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 1</span>
+            Hana could not finish her steps in Term 1 because of an unexpected
+            <input class="fill-input" id="fi1" data-answer="barrier" placeholder="________" autocomplete="off">.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 2</span>
+            Farah's short-term
+            <input class="fill-input" id="fi2" data-answer="goal" placeholder="________" autocomplete="off">
+            is to improve her computer skills.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 3</span>
+            You should check your learning plan
+            <input class="fill-input" id="fi3" data-answer="regularly" placeholder="________" autocomplete="off">
+            so you can see your progress.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 4</span>
+            Farah added a new
+            <input class="fill-input" id="fi4" data-answer="step" placeholder="________" autocomplete="off">
+            to her plan after the librarian helped her.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 5</span>
+            Hana decided to change her finish
+            <input class="fill-input" id="fi5" data-answer="date" placeholder="________" autocomplete="off">
+            from Term 1 to Term 2.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 6</span>
+            The librarian gave Farah helpful
+            <input class="fill-input" id="fi6" data-answer="feedback" placeholder="________" autocomplete="off">
+            about a free online course.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 7</span>
+            The final result you want to achieve is called the
+            <input class="fill-input" id="fi7" data-answer="outcome" placeholder="________" autocomplete="off">
+            of your learning plan.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 8</span>
+            When Farah looked at what she had done and what she needed to change, she did a
+            <input class="fill-input" id="fi8" data-answer="review" placeholder="________" autocomplete="off">
+            of her plan.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 9</span>
+            Farah could see her
+            <input class="fill-input" id="fi9" data-answer="progress" placeholder="________" autocomplete="off">
+            was slow, so she spoke to the librarian for help.
+          </div>
+
+          <div class="fill-row">
+            <span class="item-num" style="display:block;margin-bottom:4px;">Question 10</span>
+            Farah enrolled in a free online
+            <input class="fill-input" id="fi10" data-answer="course" placeholder="________" autocomplete="off">
+            to improve her computer skills.
+          </div>
+
+        </div>
+
+        <div class="word-bank">
+          <div class="wb-label">Word bank</div>
+          <div class="words">
+            <span class="word-pill">barrier</span>
+            <span class="word-pill">goal</span>
+            <span class="word-pill">regularly</span>
+            <span class="word-pill">step</span>
+            <span class="word-pill">date</span>
+            <span class="word-pill">feedback</span>
+            <span class="word-pill">outcome</span>
+            <span class="word-pill">review</span>
+            <span class="word-pill">progress</span>
+            <span class="word-pill">course</span>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <button class="btn-check" onclick="checkFill()">Check answers</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <div class="score-chip" id="fillScore"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 5: ANSWER KEY ===== -->
+  <div class="tab-panel" id="tab5">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-badge ak">Answer key</span>
+        <span class="activity-title">Answer key</span>
+      </div>
+      <div class="activity-body">
+
+        <div class="ak-section">
+          <div class="ak-section-title">Activity 1: Choose the correct word</div>
+          <ul class="ak-list">
+            <li><strong>1.</strong> barrier</li>
+            <li><strong>2.</strong> regularly</li>
+            <li><strong>3.</strong> outcome</li>
+            <li><strong>4.</strong> feedback</li>
+            <li><strong>5.</strong> dates</li>
+            <li><strong>6.</strong> progress</li>
+            <li><strong>7.</strong> goal</li>
+            <li><strong>8.</strong> enrol</li>
+            <li><strong>9.</strong> review</li>
+            <li><strong>10.</strong> steps</li>
+          </ul>
+        </div>
+
+        <div class="ak-section">
+          <div class="ak-section-title">Activity 2: True or false</div>
+          <ul class="ak-list">
+            <li><strong>1.</strong> True. Hana changed her finish dates because her child was sick.</li>
+            <li><strong>2.</strong> False. Farah's long-term goal is to go to university.</li>
+            <li><strong>3.</strong> True. Feedback means asking someone for their response and advice.</li>
+            <li><strong>4.</strong> False. You should check your plan regularly, not just once.</li>
+            <li><strong>5.</strong> True. Farah added the online computer course to her steps.</li>
+            <li><strong>6.</strong> False. Hana planned to finish all her steps by the end of Term 1.</li>
+            <li><strong>7.</strong> True. You can add more steps if your progress is too slow.</li>
+            <li><strong>8.</strong> False. Farah did not know how to use a computer.</li>
+            <li><strong>9.</strong> True. Your support person can give you advice about dates and steps.</li>
+            <li><strong>10.</strong> False. You can change your learning plan when you need to.</li>
+          </ul>
+        </div>
+
+        <div class="ak-section">
+          <div class="ak-section-title">Activity 3: Drop-down</div>
+          <ul class="ak-list">
+            <li><strong>1.</strong> regularly</li>
+            <li><strong>2.</strong> barrier</li>
+            <li><strong>3.</strong> steps</li>
+            <li><strong>4.</strong> dates</li>
+            <li><strong>5.</strong> feedback</li>
+            <li><strong>6.</strong> goal</li>
+            <li><strong>7.</strong> course</li>
+            <li><strong>8.</strong> outcome</li>
+            <li><strong>9.</strong> changes</li>
+            <li><strong>10.</strong> review</li>
+          </ul>
+        </div>
+
+        <div class="ak-section">
+          <div class="ak-section-title">Activity 4: Fill in the blank</div>
+          <ul class="ak-list">
+            <li><strong>1.</strong> barrier</li>
+            <li><strong>2.</strong> goal</li>
+            <li><strong>3.</strong> regularly</li>
+            <li><strong>4.</strong> step</li>
+            <li><strong>5.</strong> date</li>
+            <li><strong>6.</strong> feedback</li>
+            <li><strong>7.</strong> outcome</li>
+            <li><strong>8.</strong> review</li>
+            <li><strong>9.</strong> progress</li>
+            <li><strong>10.</strong> course</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION BANNER -->
+  <div class="completion-banner" id="completionBanner">
+    <div class="emoji">&#127881;</div>
+    <h2>Great work! You finished all activities!</h2>
+    <p>You have practised all the key words from Lesson 3. Well done!</p>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ---- TABS ----
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ---- PROGRESS ----
+  const totalItems = 10 + 10 + 10 + 10; // 40 total
+  let answered = new Set();
+
+  function updateProgress() {
+    const pct = Math.round((answered.size / totalItems) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    if (pct === 100) {
+      document.getElementById('completionBanner').classList.add('show');
+      setTimeout(() => document.getElementById('completionBanner').scrollIntoView({behavior:'smooth', block:'center'}), 200);
+    }
+  }
+
+  // ---- ACTIVITY 1: VOCABULARY ----
+  function checkVocab() {
+    const items = document.querySelectorAll('#vocabGrid .vocab-item');
+    let correct = 0;
+    items.forEach((item, idx) => {
+      const name = 'v' + (idx + 1);
+      const selected = document.querySelector('input[name="' + name + '"]:checked');
+      const right = item.dataset.correct;
+      item.classList.remove('correct','incorrect');
+      if (selected) {
+        answered.add('v' + (idx+1));
+        if (selected.value === right) { item.classList.add('correct'); correct++; }
+        else { item.classList.add('incorrect'); }
+      }
+    });
+    showScore('vocabScore', correct, items.length);
+    updateProgress();
+  }
+
+  // ---- ACTIVITY 2: TRUE/FALSE ----
+  function selectTF(btn, val) {
+    const item = btn.closest('.tf-item');
+    item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected-true','selected-false'));
+    btn.classList.add('selected-' + val);
+    item.dataset.selected = val;
+  }
+
+  function checkTF() {
+    const items = document.querySelectorAll('#tfList .tf-item');
+    let correct = 0;
+    items.forEach((item, idx) => {
+      const selected = item.dataset.selected;
+      const right = item.dataset.correct;
+      const fb = item.querySelector('.tf-feedback');
+      item.classList.remove('correct','incorrect');
+      if (selected) {
+        answered.add('tf' + (idx+1));
+        if (selected === right) {
+          item.classList.add('correct');
+          fb.textContent = 'Correct!';
+          correct++;
+        } else {
+          item.classList.add('incorrect');
+          fb.textContent = 'Not quite. The answer is ' + right.charAt(0).toUpperCase() + right.slice(1) + '.';
+        }
+      }
+    });
+    showScore('tfScore', correct, items.length);
+    updateProgress();
+  }
+
+  // ---- ACTIVITY 3: DROPDOWN ----
+  function checkDropdown() {
+    const selects = document.querySelectorAll('#ddSentences .dd-select');
+    let correct = 0;
+    selects.forEach((sel, idx) => {
+      sel.classList.remove('correct','incorrect');
+      if (sel.value && sel.value !== '') {
+        answered.add('dd' + (idx+1));
+        if (sel.value === sel.dataset.correct) { sel.classList.add('correct'); correct++; }
+        else { sel.classList.add('incorrect'); }
+      }
+      // colour the row too
+      const row = sel.closest('.dd-row');
+      if (row) {
+        row.classList.remove('correct','incorrect');
+        if (sel.value === sel.dataset.correct) row.classList.add('correct');
+        else if (sel.value) row.classList.add('incorrect');
+      }
+    });
+    showScore('ddScore', correct, selects.length);
+    updateProgress();
+  }
+
+  // ---- ACTIVITY 4: FILL IN THE BLANK ----
+  function checkFill() {
+    const inputs = document.querySelectorAll('#fillList .fill-input');
+    let correct = 0;
+    inputs.forEach((inp, idx) => {
+      inp.classList.remove('correct','incorrect');
+      const row = inp.closest('.fill-row');
+      if (row) row.classList.remove('correct','incorrect');
+      const val = inp.value.trim().toLowerCase();
+      if (val !== '') {
+        answered.add('fi' + (idx+1));
+        if (val === inp.dataset.answer.toLowerCase()) {
+          inp.classList.add('correct');
+          if (row) row.classList.add('correct');
+          correct++;
+        } else {
+          inp.classList.add('incorrect');
+          if (row) row.classList.add('incorrect');
+        }
+      }
+    });
+    showScore('fillScore', correct, inputs.length);
+    updateProgress();
+  }
+
+  // ---- SCORE CHIP ----
+  function showScore(id, correct, total) {
+    const el = document.getElementById(id);
+    el.classList.add('show');
+    el.classList.remove('all-correct','some-wrong');
+    if (correct === total) {
+      el.classList.add('all-correct');
+      el.textContent = 'Score: ' + correct + '/' + total + ' -- Well done!';
+    } else {
+      el.classList.add('some-wrong');
+      el.textContent = 'Score: ' + correct + '/' + total + ' -- Try again!';
+    }
+  }
+</script>
+</body>
+</html>
